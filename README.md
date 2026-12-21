@@ -1,11 +1,11 @@
 # my-github-io
 Source code for personal portfolio website of Akshay Prabhakant
 
-The Election Atlas lives in its own repository, [akshayDev17/election-atlas](https://github.com/akshayDev17/election-atlas), and is served at [akshayprabhakant.com/elections/](https://akshayprabhakant.com/elections/).
+The Election Atlas lives in its own repository, [akshaydev17-portfolio-apps/election-atlas](https://github.com/akshaydev17-portfolio-apps/election-atlas), and is served at [akshayprabhakant.com/elections/](https://akshayprabhakant.com/elections/).
 
 ## Themes
 
-Colours, elevation, card shape and fonts come from [akshayDev17/site-themes](https://github.com/akshayDev17/site-themes), pinned as a git tag in `package.json`. The site has no bundler, so `scripts/sync-site-themes.mjs` is its build step for themes. It inlines the package's boot script in the `<head>` of every page, so the first frame already has the visitor's theme, and copies `themes.css` and the picker modules into `assets/site-themes/<tag>/`. The site serves its own copy and fetches nothing from elsewhere for theming.
+Colours, elevation, card shape and fonts come from [akshaydev17-portfolio-apps/site-themes](https://github.com/akshaydev17-portfolio-apps/site-themes), pinned as a git tag in `package.json`. The site has no bundler, so `scripts/sync-site-themes.mjs` is its build step for themes. It inlines the package's boot script in the `<head>` of every page, so the first frame already has the visitor's theme, and copies `themes.css` and the picker modules into `assets/site-themes/<tag>/`. The site serves its own copy and fetches nothing from elsewhere for theming.
 
 - After changing the pinned tag: `npm ci && npm run themes:sync`, then commit the result.
 - `npm run themes:check` fails if a committed copy differs from the pinned tag. CI runs it on every PR and push to `main`.
