@@ -1,5 +1,5 @@
 # Opens a PR that bumps the pinned site-themes tag when a newer vX.Y.Z tag
-# lands in akshayDev17/site-themes. Dependabot and Renovate can bump the tag in
+# lands in akshaydev17-portfolio-apps/site-themes. Dependabot and Renovate can bump the tag in
 # package.json, but not regenerate the copies this static site serves, so this
 # workflow does both: npm install the new tag, then `npm run themes:sync`.
 #
@@ -45,7 +45,7 @@ jobs:
         id: tags
         run: |
           pinned=$(node -p "require('./package.json').dependencies['site-themes'].split('#')[1]")
-          latest=$(gh api --paginate repos/akshayDev17/site-themes/tags --jq '.[].name' \
+          latest=$(gh api --paginate repos/akshaydev17-portfolio-apps/site-themes/tags --jq '.[].name' \
             | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -n 1)
           echo "pinned=$pinned latest=$latest"
           if [ -z "$latest" ] || [ "$(printf '%s\n%s\n' "$pinned" "$latest" | sort -V | tail -n 1)" = "$pinned" ]; then
@@ -62,7 +62,7 @@ jobs:
       - name: Install the new tag and regenerate the copies
         if: steps.tags.outputs.latest
         run: |
-          npm install "github:akshayDev17/site-themes#${{ steps.tags.outputs.latest }}"
+          npm install "github:akshaydev17-portfolio-apps/site-themes#${{ steps.tags.outputs.latest }}"
           npm run themes:sync
           npm run themes:check
 
@@ -79,7 +79,7 @@ jobs:
           git add -A
           git commit -m "chore(deps): bump site-themes from $PINNED to $LATEST"
           git push origin "$BRANCH"
-          body="Bumps the pinned [site-themes](https://github.com/akshayDev17/site-themes) tag from \`$PINNED\` to \`$LATEST\` ([release](https://github.com/akshayDev17/site-themes/releases/tag/$LATEST)), and regenerates the inlined boot script and \`assets/site-themes/$LATEST/\` with \`npm run themes:sync\`. The drift check passed in the bump run. Merging deploys the new themes; nothing is fetched at runtime."
+          body="Bumps the pinned [site-themes](https://github.com/akshaydev17-portfolio-apps/site-themes) tag from \`$PINNED\` to \`$LATEST\` ([release](https://github.com/akshaydev17-portfolio-apps/site-themes/releases/tag/$LATEST)), and regenerates the inlined boot script and \`assets/site-themes/$LATEST/\` with \`npm run themes:sync\`. The drift check passed in the bump run. Merging deploys the new themes; nothing is fetched at runtime."
           if ! gh pr create --base "${{ github.event.repository.default_branch }}" --head "$BRANCH" \
               --title "chore(deps): bump site-themes from $PINNED to $LATEST" --body "$body"; then
             echo "::error::Could not open the PR (is 'Allow GitHub Actions to create and approve pull requests' enabled?). Open it by hand: ${{ github.server_url }}/${{ github.repository }}/compare/$BRANCH?expand=1"

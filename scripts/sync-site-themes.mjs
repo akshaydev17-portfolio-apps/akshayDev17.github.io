@@ -38,8 +38,8 @@ const BLOCKS = {
 
 function readPinnedTag() {
   const spec = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).dependencies?.['site-themes'] ?? '';
-  const tag = spec.match(/^github:akshayDev17\/site-themes#(v\d+\.\d+\.\d+)$/)?.[1];
-  if (!tag) throw new Error(`package.json must pin site-themes as github:akshayDev17/site-themes#vX.Y.Z, found "${spec}"`);
+  const tag = spec.match(/^github:akshaydev17-portfolio-apps\/site-themes#(v\d+\.\d+\.\d+)$/)?.[1];
+  if (!tag) throw new Error(`package.json must pin site-themes as github:akshaydev17-portfolio-apps/site-themes#vX.Y.Z, found "${spec}"`);
   const installed = `v${JSON.parse(readFileSync(join(PKG_DIR, 'package.json'), 'utf8')).version}`;
   if (installed !== tag) throw new Error(`package.json pins ${tag} but node_modules has ${installed}; run npm ci`);
   return tag;

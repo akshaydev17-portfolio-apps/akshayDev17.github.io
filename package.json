@@ -7,7 +7,7 @@
     "themes:check": "node scripts/sync-site-themes.mjs --check"
   },
   "dependencies": {
-    "site-themes": "github:akshayDev17/site-themes#v0.2.0"
+    "site-themes": "github:akshaydev17-portfolio-apps/site-themes#v0.2.0"
   },
   "devDependencies": {
     "puppeteer-core": "^25.16.0"

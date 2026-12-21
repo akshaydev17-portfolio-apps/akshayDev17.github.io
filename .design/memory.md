@@ -4,7 +4,7 @@ Read this before the next design session. It exists so the next page starts from
 instead of rediscovering them.
 
 **This file covers the home page.** The Election Atlas now lives in its own repository,
-akshayDev17/election-atlas, served at `/elections/`; its design record moved with it.
+akshaydev17-portfolio-apps/election-atlas, served at `/elections/`; its design record moved with it.
 
 ## Tokens in use (`home-v1/index.html`)
 
